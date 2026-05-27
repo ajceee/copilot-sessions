@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Copilot Sessions</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">▣</span>
+        <span class="title">Copilot Sessions</span>
+        <span class="subtitle">VS Code Chat history browser</span>
+      </div>
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Search titles, workspaces, content… (Ctrl+K)" autocomplete="off" />
+        <label class="check"><input type="checkbox" id="content-search" /> content</label>
+        <label class="check"><input type="checkbox" id="fav-only" /> ★ only</label>
+      </div>
+      <div class="topbar-actions">
+        <button id="new-cli" title="Start a new GitHub Copilot CLI session in a new terminal">+ CLI</button>
+        <button id="new-vscode" title="Open a new VS Code window">+ VS Code</button>
+        <button id="refresh" title="Rescan disk">↻</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside id="list-pane" class="pane">
+        <div class="pane-header"><span id="count">0 sessions</span><span id="tag-bar"></span></div>
+        <ul id="session-list"></ul>
+      </aside>
+
+      <section id="transcript-pane" class="pane">
+        <div id="transcript-header" class="pane-header">
+          <div id="t-title">Select a session</div>
+          <div id="t-actions"></div>
+        </div>
+        <div id="meta-bar"></div>
+        <div id="transcript"></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
